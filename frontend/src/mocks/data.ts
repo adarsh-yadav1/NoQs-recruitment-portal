@@ -1,13 +1,29 @@
-import type { AuthUser, Job } from '../types/api';
+import type {
+  Application,
+  ApplicationAnalysis,
+  AuthUser,
+  Feedback,
+  Interview,
+  Interviewer,
+  Job,
+  Question,
+  Slot,
+} from '../types/api';
 
 export interface MockAccount extends AuthUser {
   password: string;
 }
 
+function isoHoursFromNow(hours: number, durationMinutes = 0): string {
+  const d = new Date(Date.now() + hours * 3600_000 + durationMinutes * 60_000);
+  d.setSeconds(0, 0);
+  return d.toISOString();
+}
+
 export const MOCK_ACCOUNTS: MockAccount[] = [
   {
     id: '11111111-1111-1111-1111-111111111111',
-    name: 'Neha Yadav',
+    name: 'Priya Kapoor',
     email: 'hr@noqs.in',
     password: 'Password@123',
     role: 'HR',
@@ -25,6 +41,17 @@ export const MOCK_ACCOUNTS: MockAccount[] = [
     },
   },
   {
+    id: '22222222-2222-2222-2222-222222222223',
+    name: 'Meera Nair',
+    email: 'meera@noqs.in',
+    password: 'Password@123',
+    role: 'INT',
+    profile: {
+      designation: 'Frontend Architect',
+      expertise: ['React', 'TypeScript', 'CSS', 'Web Performance'],
+    },
+  },
+  {
     id: '33333333-3333-3333-3333-333333333333',
     name: 'Asha Verma',
     email: 'asha@example.com',
@@ -35,6 +62,37 @@ export const MOCK_ACCOUNTS: MockAccount[] = [
       linkedinUrl: 'https://linkedin.com/in/ashaverma',
       portfolioUrl: 'https://github.com/ashaverma',
     },
+  },
+  {
+    id: '33333333-3333-3333-3333-333333333334',
+    name: 'Rahul Mehta',
+    email: 'rahul@example.com',
+    password: 'Password@123',
+    role: 'CAN',
+    profile: {
+      phone: '+91 98111 22334',
+      linkedinUrl: 'https://linkedin.com/in/rahulmehta',
+      portfolioUrl: 'https://github.com/rahulmehta',
+    },
+  },
+];
+
+export const MOCK_INTERVIEWERS: Interviewer[] = [
+  {
+    id: '22222222-2222-2222-2222-222222222222',
+    name: 'Ravi Sharma',
+    email: 'ravi@noqs.in',
+    designation: 'Senior SDE',
+    expertise: ['Java', 'Spring Boot', 'PostgreSQL', 'System Design'],
+    status: 'ACTIVE',
+  },
+  {
+    id: '22222222-2222-2222-2222-222222222223',
+    name: 'Meera Nair',
+    email: 'meera@noqs.in',
+    designation: 'Frontend Architect',
+    expertise: ['React', 'TypeScript', 'CSS', 'Web Performance'],
+    status: 'ACTIVE',
   },
 ];
 
@@ -110,3 +168,225 @@ export const MOCK_JOBS: Job[] = [
     status: 'CLOSED',
   },
 ];
+
+export const MOCK_APPLICATIONS: Application[] = [
+  {
+    id: 'bbbb1111-1111-1111-1111-111111111111',
+    job: { id: 'aaaa1111-1111-1111-1111-111111111111', title: 'Java Backend Intern' },
+    candidate: { id: '33333333-3333-3333-3333-333333333333', name: 'Asha Verma', email: 'asha@example.com' },
+    phone: '+91 91234 56789',
+    linkedinUrl: 'https://linkedin.com/in/ashaverma',
+    portfolioUrl: 'https://github.com/ashaverma',
+    additionalInfo: 'Built a Spring Boot library API during college coursework.',
+    resumeFileName: 'Asha_Verma_Resume.pdf',
+    status: 'SHORTLISTED',
+    version: 1,
+    createdAt: isoHoursFromNow(-72),
+    matchScore: 86,
+    assignedInterviewer: {
+      id: '22222222-2222-2222-2222-222222222222',
+      name: 'Ravi Sharma',
+      roundNo: 1,
+    },
+  },
+  {
+    id: 'bbbb2222-2222-2222-2222-222222222222',
+    job: { id: 'aaaa2222-2222-2222-2222-222222222222', title: 'React Frontend Intern' },
+    candidate: { id: '33333333-3333-3333-3333-333333333333', name: 'Asha Verma', email: 'asha@example.com' },
+    phone: '+91 91234 56789',
+    linkedinUrl: 'https://linkedin.com/in/ashaverma',
+    portfolioUrl: 'https://github.com/ashaverma',
+    resumeFileName: 'Asha_Verma_Resume.pdf',
+    status: 'INTERVIEW_SCHEDULED',
+    version: 2,
+    createdAt: isoHoursFromNow(-96),
+    matchScore: 79,
+    assignedInterviewer: {
+      id: '22222222-2222-2222-2222-222222222223',
+      name: 'Meera Nair',
+      roundNo: 1,
+    },
+  },
+  {
+    id: 'bbbb3333-3333-3333-3333-333333333333',
+    job: { id: 'aaaa1111-1111-1111-1111-111111111111', title: 'Java Backend Intern' },
+    candidate: { id: '33333333-3333-3333-3333-333333333334', name: 'Rahul Mehta', email: 'rahul@example.com' },
+    phone: '+91 98111 22334',
+    linkedinUrl: 'https://linkedin.com/in/rahulmehta',
+    portfolioUrl: 'https://github.com/rahulmehta',
+    resumeFileName: 'Rahul_Mehta_CV.pdf',
+    status: 'INTERVIEW_SCHEDULED',
+    version: 2,
+    createdAt: isoHoursFromNow(-48),
+    matchScore: 91,
+    assignedInterviewer: {
+      id: '22222222-2222-2222-2222-222222222222',
+      name: 'Ravi Sharma',
+      roundNo: 1,
+    },
+  },
+  {
+    id: 'bbbb4444-4444-4444-4444-444444444444',
+    job: { id: 'aaaa3333-3333-3333-3333-333333333333', title: 'AI / ML Engineering Intern' },
+    candidate: { id: '33333333-3333-3333-3333-333333333334', name: 'Rahul Mehta', email: 'rahul@example.com' },
+    phone: '+91 98111 22334',
+    resumeFileName: 'Rahul_Mehta_CV.pdf',
+    status: 'APPLIED',
+    version: 0,
+    createdAt: isoHoursFromNow(-12),
+    matchScore: 68,
+  },
+];
+
+export const MOCK_ANALYSES: Record<string, ApplicationAnalysis> = {
+  'bbbb1111-1111-1111-1111-111111111111': {
+    state: 'DONE',
+    matchScore: 86,
+    matchedSkills: ['Java', 'Spring Boot', 'SQL', 'REST APIs'],
+    missingSkills: ['Git'],
+    education: ['B.Tech Computer Science (2023-2027)'],
+    projects: ['Campus Library Management REST API (Spring Boot + PostgreSQL)'],
+    certifications: ['Oracle Java Foundations'],
+    experienceSummary: '6 months academic & internship backend project experience',
+    summary: 'Strong Java & Spring Boot fundamentals with hands-on SQL API design.',
+    recommendation: 'SHORTLIST',
+  },
+  'bbbb2222-2222-2222-2222-222222222222': {
+    state: 'DONE',
+    matchScore: 79,
+    matchedSkills: ['React', 'HTML/CSS', 'REST APIs'],
+    missingSkills: ['TypeScript'],
+    education: ['B.Tech Computer Science (2023-2027)'],
+    projects: ['Task Tracker SPA in React'],
+    certifications: [],
+    experienceSummary: 'Frontend personal projects with React Router and fetch APIs',
+    summary: 'Solid React foundation; TypeScript experience appears introductory.',
+    recommendation: 'REVIEW',
+  },
+  'bbbb3333-3333-3333-3333-333333333333': {
+    state: 'DONE',
+    matchScore: 91,
+    matchedSkills: ['Java', 'Spring Boot', 'SQL', 'REST APIs', 'Git'],
+    missingSkills: [],
+    education: ['B.E. Information Technology (2022-2026)'],
+    projects: ['E-Commerce Order Service with Spring Security & PostgreSQL'],
+    certifications: ['AWS Cloud Practitioner'],
+    experienceSummary: '1 year internship + open-source Java backend contributions',
+    summary: 'Matches all required backend skills with production-style security experience.',
+    recommendation: 'SHORTLIST',
+  },
+  'bbbb4444-4444-4444-4444-444444444444': {
+    state: 'DONE',
+    matchScore: 68,
+    matchedSkills: ['Python', 'PostgreSQL'],
+    missingSkills: ['LLMs', 'NLP', 'FastAPI'],
+    education: ['B.E. Information Technology (2022-2026)'],
+    projects: ['Flask Data Dashboard'],
+    certifications: [],
+    experienceSummary: 'Strong backend background, limited direct LLM/NLP coursework',
+    summary: 'Transferable Python skills, though missing direct NLP/LLM pipeline experience.',
+    recommendation: 'HOLD',
+  },
+};
+
+export const MOCK_SLOTS: Slot[] = [
+  {
+    id: 'cccc1111-1111-1111-1111-111111111111',
+    interviewerId: '22222222-2222-2222-2222-222222222222',
+    startAt: isoHoursFromNow(4),
+    endAt: isoHoursFromNow(4, 30),
+    status: 'BOOKED',
+  },
+  {
+    id: 'cccc2222-2222-2222-2222-222222222222',
+    interviewerId: '22222222-2222-2222-2222-222222222222',
+    startAt: isoHoursFromNow(30),
+    endAt: isoHoursFromNow(30, 30),
+    status: 'OPEN',
+  },
+  {
+    id: 'cccc3333-3333-3333-3333-333333333333',
+    interviewerId: '22222222-2222-2222-2222-222222222222',
+    startAt: isoHoursFromNow(31),
+    endAt: isoHoursFromNow(31, 30),
+    status: 'OPEN',
+  },
+  {
+    id: 'cccc4444-4444-4444-4444-444444444444',
+    interviewerId: '22222222-2222-2222-2222-222222222222',
+    startAt: isoHoursFromNow(52),
+    endAt: isoHoursFromNow(52, 30),
+    status: 'OPEN',
+  },
+  {
+    id: 'cccc5555-5555-5555-5555-555555555555',
+    interviewerId: '22222222-2222-2222-2222-222222222223',
+    startAt: isoHoursFromNow(36),
+    endAt: isoHoursFromNow(36, 30),
+    status: 'BOOKED',
+  },
+  {
+    id: 'cccc6666-6666-6666-6666-666666666666',
+    interviewerId: '22222222-2222-2222-2222-222222222223',
+    startAt: isoHoursFromNow(60),
+    endAt: isoHoursFromNow(60, 30),
+    status: 'OPEN',
+  },
+];
+
+export const MOCK_INTERVIEWS: Interview[] = [
+  {
+    id: 'dddd1111-1111-1111-1111-111111111111',
+    applicationId: 'bbbb3333-3333-3333-3333-333333333333',
+    roundNo: 1,
+    status: 'SCHEDULED',
+    candidate: { id: '33333333-3333-3333-3333-333333333334', name: 'Rahul Mehta' },
+    interviewer: { id: '22222222-2222-2222-2222-222222222222', name: 'Ravi Sharma' },
+    jobTitle: 'Java Backend Intern',
+    startAt: MOCK_SLOTS[0].startAt,
+    endAt: MOCK_SLOTS[0].endAt,
+    durationMinutes: 30,
+    meetingLink: 'https://meet.google.com/noqs-java-r1',
+  },
+  {
+    id: 'dddd2222-2222-2222-2222-222222222222',
+    applicationId: 'bbbb2222-2222-2222-2222-222222222222',
+    roundNo: 1,
+    status: 'SCHEDULED',
+    candidate: { id: '33333333-3333-3333-3333-333333333333', name: 'Asha Verma' },
+    interviewer: { id: '22222222-2222-2222-2222-222222222223', name: 'Meera Nair' },
+    jobTitle: 'React Frontend Intern',
+    startAt: MOCK_SLOTS[4].startAt,
+    endAt: MOCK_SLOTS[4].endAt,
+    durationMinutes: 30,
+    meetingLink: null,
+  },
+];
+
+export const MOCK_QUESTIONS: Record<string, Question[]> = {
+  'dddd1111-1111-1111-1111-111111111111': [
+    {
+      id: 'eeee1111-1111-1111-1111-111111111111',
+      category: 'TECHNICAL',
+      text: 'Explain how Spring Security validates a JWT token on incoming stateless requests.',
+      source: 'AI',
+      completed: true,
+    },
+    {
+      id: 'eeee2222-2222-2222-2222-222222222222',
+      category: 'PROJECT',
+      text: 'In your E-Commerce Order Service, how did you handle concurrent stock updates?',
+      source: 'AI',
+      completed: false,
+    },
+    {
+      id: 'eeee3333-3333-3333-3333-333333333333',
+      category: 'PROBLEM_SOLVING',
+      text: 'How would you prevent two candidates from booking the same interview slot simultaneously?',
+      source: 'AI',
+      completed: false,
+    },
+  ],
+};
+
+export const MOCK_FEEDBACK: Record<string, Feedback> = {};

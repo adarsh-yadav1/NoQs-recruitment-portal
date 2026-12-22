@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import * as authApi from '../api/auth';
-import type { AuthUser, LoginRequest, RegisterRequest, Role } from '../types/api';
+import type { AuthUser, LoginRequest, RegisterRequest, Role, UpdateProfileRequest } from '../types/api';
 
 const AUTH_STORAGE_KEY = 'hireflow_auth';
 
@@ -16,6 +16,7 @@ interface AuthContextValue {
   isAuthenticated: boolean;
   login: (payload: LoginRequest) => Promise<AuthUser>;
   register: (payload: RegisterRequest) => Promise<void>;
+  updateProfile: (payload: UpdateProfileRequest) => Promise<AuthUser>;
   logout: () => Promise<void>;
 }
 
@@ -95,6 +96,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await authApi.register(payload);
   }, []);
 
+  const updateProfile = useCallback(
+    async (payload: UpdateProfileRequest) => {
+      if (!token) throw new Error('Not authenticated');
+      const updated = await authApi.updateMe(payload, token);
+      setUser(updated);
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ accessToken: token, user: updated }));
+      return updated;
+    },
+    [token],
+  );
+
   const logout = useCallback(async () => {
     if (token) {
       await authApi.logout(token).catch(() => undefined);
@@ -112,9 +124,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAuthenticated: Boolean(token && user),
       login,
       register,
+      updateProfile,
       logout,
     }),
-    [user, token, isLoading, login, register, logout],
+    [user, token, isLoading, login, register, updateProfile, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

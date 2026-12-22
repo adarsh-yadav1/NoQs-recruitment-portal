@@ -1,5 +1,5 @@
 import { api } from './client';
-import type { Job, JobQuery, PageResponse } from '../types/api';
+import type { Job, JobPayload, JobQuery, PageResponse } from '../types/api';
 
 export function listJobs(query: JobQuery = {}, token?: string): Promise<PageResponse<Job>> {
   const params = new URLSearchParams();
@@ -16,4 +16,16 @@ export function listJobs(query: JobQuery = {}, token?: string): Promise<PageResp
 
 export function getJob(id: string, token?: string): Promise<Job> {
   return api<Job>(`/jobs/${id}`, {}, token);
+}
+
+export function createJob(payload: JobPayload, token: string): Promise<Job> {
+  return api<Job>('/jobs', { method: 'POST', body: JSON.stringify(payload) }, token);
+}
+
+export function updateJob(id: string, payload: JobPayload, token: string): Promise<Job> {
+  return api<Job>(`/jobs/${id}`, { method: 'PUT', body: JSON.stringify(payload) }, token);
+}
+
+export function archiveJob(id: string, token: string): Promise<void> {
+  return api<void>(`/jobs/${id}`, { method: 'DELETE' }, token);
 }

@@ -55,7 +55,7 @@ export default function AppShell({ children, showSidebar = false }: AppShellProp
         <div className="topbar__inner">
           <div className="topbar__left">
             <Link to="/jobs" className="brand">
-              <span className="brand__mark">NH</span>
+              <img src="/noqs-logo.jpg" alt="NoQs Digital" className="brand__logo" />
               <span>NoQs HireFlow</span>
             </Link>
             {USE_MOCKS && <span className="env-pill">Demo Mode</span>}
@@ -84,7 +84,7 @@ export default function AppShell({ children, showSidebar = false }: AppShellProp
                 <NavLink to="/login" className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}>
                   Sign in
                 </NavLink>
-                <Link to="/register" className="btn btn--primary btn--sm">
+                <Link to="/register" className="btn btn--secondary btn--sm">
                   Create account
                 </Link>
               </>

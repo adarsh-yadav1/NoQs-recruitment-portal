@@ -6,6 +6,7 @@ import {
   type LoginResponse,
   type RegisterRequest,
   type RegisterResponse,
+  type UpdateProfileRequest,
 } from '../types/api';
 
 function normalizeUser(user: AuthUser & { role: string }): AuthUser {
@@ -27,6 +28,20 @@ export function register(payload: RegisterRequest): Promise<RegisterResponse> {
   });
 }
 
+export function verifyEmail(token: string): Promise<void> {
+  return api<void>('/auth/verify-email', {
+    method: 'POST',
+    body: JSON.stringify({ token }),
+  });
+}
+
+export function setPassword(token: string, password: string): Promise<void> {
+  return api<void>('/auth/set-password', {
+    method: 'POST',
+    body: JSON.stringify({ token, password }),
+  });
+}
+
 export function forgotPassword(email: string): Promise<void> {
   return api<void>('/auth/forgot-password', {
     method: 'POST',
@@ -40,5 +55,17 @@ export function logout(token: string): Promise<void> {
 
 export async function getMe(token: string): Promise<AuthUser> {
   const user = await api<AuthUser & { role: string }>('/auth/me', {}, token);
+  return normalizeUser(user);
+}
+
+export async function updateMe(payload: UpdateProfileRequest, token: string): Promise<AuthUser> {
+  const user = await api<AuthUser & { role: string }>(
+    '/auth/me',
+    {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    },
+    token,
+  );
   return normalizeUser(user);
 }
