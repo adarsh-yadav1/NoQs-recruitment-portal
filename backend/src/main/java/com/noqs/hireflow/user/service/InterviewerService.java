@@ -28,7 +28,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /** HR-side management of interviewer accounts. */
-@Service
+@Service("interviewerAccountService")
 public class InterviewerService {
 
     private static final Duration INVITE_TTL = Duration.ofHours(72);

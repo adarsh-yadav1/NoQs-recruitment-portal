@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
  * The caller's identity inside services. Role checks belong on controllers (@PreAuthorize);
  * ownership checks (this application is mine, this interview is assigned to me) belong in services using these ids.
  */
-@Component
+@Component("authCurrentUser")
 public class CurrentUser {
 
     private final CandidateProfileRepository candidates;

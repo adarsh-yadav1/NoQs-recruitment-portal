@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
+@RestController("interviewerAdminController")
 @RequestMapping("/api/interviewers")
 @PreAuthorize("hasRole('ADMIN')")
 public class InterviewerController {
